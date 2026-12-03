@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ESTIMATE_NOTE, SISTER_SITES, SITE_NAME, sisterUrl } from "@/lib/site";
+import { ESTIMATE_NOTE, SISTER_SITES, SITE_NAME, YOUTUBE_SIGNAL, sisterUrl } from "@/lib/site";
+
+const chipClass = "rounded-full border border-slate-300 bg-white px-3 py-1 text-xs text-slate-600 hover:border-blue-600 hover:text-blue-700";
 
 export function Footer() {
   return (
@@ -8,10 +10,30 @@ export function Footer() {
         <h2 className="text-xs font-semibold tracking-wider text-slate-500">함께 보면 좋은 사이트</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {SISTER_SITES.map((site) => (
-            <a key={site.url} href={sisterUrl(site.url)} className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs text-slate-600 hover:border-blue-600 hover:text-blue-700">
+            <a key={site.url} href={sisterUrl(site.url)} className={chipClass}>
               {site.label}
             </a>
           ))}
+        </div>
+        <div className="mt-4 max-w-xl rounded-xl border border-slate-200 bg-white px-3 py-2.5">
+          <p className="text-[11px] leading-5 text-slate-500">{YOUTUBE_SIGNAL.tagline}</p>
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <a
+              href={YOUTUBE_SIGNAL.primary.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold text-slate-800 hover:text-blue-700"
+            >
+              {YOUTUBE_SIGNAL.primary.label}
+              <span className="sr-only"> (새 탭)</span>
+            </a>
+            {YOUTUBE_SIGNAL.chips.map((site) => (
+              <a key={site.url} href={site.url} target="_blank" rel="noopener noreferrer" className={chipClass}>
+                {site.label}
+                <span className="sr-only"> (새 탭)</span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
       <div className="mx-auto max-w-5xl space-y-3 px-4 py-8 text-xs leading-6 text-slate-500">

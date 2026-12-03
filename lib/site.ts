@@ -42,6 +42,16 @@ export const SISTER_SITES = [
   { label: "나두 허브", url: "https://tinalinkeom.vercel.app" },
 ] as const;
 
+/** 나두 유튜브 신호등 — own-site cross promo. Plain URLs, no sponsored label. */
+export const YOUTUBE_SIGNAL = {
+  tagline: "유튜브, 보기 전에 신호등부터 — AI가 볼만한 영상만 골라줘요",
+  primary: { label: "🚦 자동차 유튜브 신호등", url: "https://nadoo-traffic-car.vercel.app" },
+  chips: [
+    { label: "부동산", url: "https://nadoo-traffic-realestate.vercel.app" },
+    { label: "코인", url: "https://nadoo-traffic-coin.vercel.app" },
+  ],
+} as const;
+
 export function sisterUrl(url: string, medium = "footer") {
   return utm(url, medium);
 }
